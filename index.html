@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dance of Dragons — A Fan Encyclopedia of Westeros</title>
+<meta name="description" content="An original fan-made encyclopedia of the Targaryen era — dragons, houses, kings, queens, battles and the long road to the Iron Throne. Fan content, not affiliated with HBO.">
+<meta name="theme-color" content="#05070a">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Cormorant+Upright:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --void:        #05070a;
+    --char:        #0d1015;
+    --char-2:      #14181f;
+    --gold:        #c9a14a;
+    --gold-bright: #e8c777;
+    --blood:       #7a1212;
+    --blood-bright:#a81c1c;
+    --ivory:       #e9dfc6;
+    --ivory-dim:   #b9ad8e;
+    --line:        rgba(201,161,74,0.18);
+
+    --display: 'Cinzel', serif;
+    --label:   'Cormorant Upright', serif;
+    --body:    'EB Garamond', serif;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ivory);
+    font-family:var(--body);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--blood); color:var(--ivory);}
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  /* ============ TEXTURE / VIGNETTE LAYER ============ */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{
+    position:fixed; inset:0; pointer-events:none; z-index:998;
+    background:radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.65) 100%);
+  }
+
+  /* ============ LOADER ============ */
+  #loader{
+    position:fixed; inset:0; background:var(--void); z-index:1000;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transition:opacity 1s ease, visibility 1s ease;
+    gap:22px;
+  }
+  #loader.hide{opacity:0; visibility:hidden;}
+  .seal{
+    width:78px; height:78px; position:relative;
+  }
+  .seal svg{width:100%; height:100%;}
+  .seal .ring{
+    stroke:var(--gold); stroke-width:1.4; fill:none;
+    stroke-dasharray:240; stroke-dashoffset:240;
+    animation:draw 1.8s ease forwards;
+  }
+  .seal .wing{
+    stroke:var(--blood-bright); stroke-width:1.2; fill:none;
+    stroke-dasharray:160; stroke-dashoffset:160;
+    animation:draw 1.6s .3s ease forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .loader-label{
+    font-family:var(--label); letter-spacing:.45em; font-size:12px;
+    text-transform:uppercase; color:var(--ivory-dim);
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5vw;
+    background:linear-gradient(to bottom, rgba(5,7,10,.92), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:var(--display); font-weight:700; letter-spacing:.08em;
+    font-size:15px; text-transform:uppercase;
+  }
+  .brand .mark{width:26px; height:26px; flex:none;}
+  .brand .mark svg{width:100%; height:100%;}
+  .brand span{color:var(--gold-bright);}
+
+  nav.links{display:flex; gap:34px;}
+  nav.links a{
+    position:relative;
+    font-family:var(--label); font-size:14px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ivory-dim);
+    padding-bottom:4px; transition:color .35s ease;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--gold); transition:width .35s ease;
+  }
+  nav.links a:hover{color:var(--ivory);}
+  nav.links a:hover::after{width:100%;}
+
+  .nav-search{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); padding:8px 14px; border-radius:999px;
+    background:rgba(255,255,255,.02);
+  }
+  .nav-search input{
+    background:none; border:none; outline:none; color:var(--ivory);
+    font-family:var(--body); font-style:italic; font-size:14px; width:150px;
+  }
+  .nav-search input::placeholder{color:var(--ivory-dim);}
+  .nav-search svg{width:15px; height:15px; stroke:var(--gold); flex:none;}
+
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:1.5px; background:var(--gold);}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding:0 6vw; overflow:hidden;
+  }
+  #embers{position:absolute; inset:0; z-index:0;}
+  .hero-veil{
+    position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(122,18,18,.18), transparent 70%),
+      linear-gradient(to bottom, rgba(5,7,10,.2), var(--void) 92%);
+  }
+  .hero-content{position:relative; z-index:2; max-width:920px;}
+  .eyebrow{
+    font-family:var(--label); letter-spacing:.5em; text-transform:uppercase;
+    font-size:13px; color:var(--gold); opacity:0;
+  }
+  .eyebrow::before, .eyebrow::after{content:'—'; margin:0 14px; color:var(--ivory-dim);}
+  h1.hero-title{
+    font-family:var(--display); font-weight:900;
+    font-size:clamp(46px, 8vw, 108px); line-height:1.02;
+    letter-spacing:.01em; margin:26px 0 22px;
+    background:linear-gradient(180deg, var(--ivory) 0%, var(--gold-bright) 55%, var(--gold) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0;
+  }
+  .hero-sub{
+    font-family:var(--body); font-style:italic; font-size:clamp(16px,2vw,20px);
+    color:var(--ivory-dim); max-width:620px; margin:0 auto 40px; line-height:1.7;
+    opacity:0;
+  }
+  .hero-cta{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; opacity:0;}
+  .btn{
+    font-family:var(--label); letter-spacing:.18em; text-transform:uppercase; font-size:14px;
+    padding:15px 34px; border-radius:2px; cursor:pointer; transition:all .4s ease;
+    border:1px solid var(--gold); position:relative; overflow:hidden;
+  }
+  .btn-primary{background:var(--gold); color:var(--void); font-weight:600;}
+  .btn-primary:hover{background:var(--gold-bright); box-shadow:0 0 30px rgba(201,161,74,.4);}
+  .btn-ghost{background:transparent; color:var(--ivory); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  .scroll-cue{
+    position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
+    z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px;
+    opacity:0;
+  }
+  .scroll-cue .line{width:1px; height:40px; background:linear-gradient(var(--gold), transparent); animation:pulse-line 2.2s ease-in-out infinite;}
+  .scroll-cue span{font-family:var(--label); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ivory-dim);}
+  @keyframes pulse-line{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  /* ============ SECTION SCAFFOLD ============ */
+  section{position:relative; padding:140px 6vw;}
+  .divider{
+    width:100%; max-width:200px; margin:0 auto; height:32px;
+    opacity:.7;
+  }
+  .section-head{text-align:center; max-width:680px; margin:0 auto 80px;}
+  .section-eyebrow{
+    font-family:var(--label); letter-spacing:.4em; text-transform:uppercase;
+    font-size:13px; color:var(--gold); margin-bottom:18px; display:block;
+  }
+  .section-title{
+    font-family:var(--display); font-weight:700; font-size:clamp(30px,4vw,48px);
+    color:var(--ivory); margin-bottom:18px; line-height:1.15;
+  }
+  .section-desc{
+    font-family:var(--body); font-style:italic; color:var(--ivory-dim);
+    font-size:18px; line-height:1.8;
+  }
+
+  /* ============ CHAPTERS GRID (encyclopedia categories) ============ */
+  .chapters{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+    max-width:1200px; margin:0 auto;
+  }
+  .chapter{
+    background:var(--char); padding:48px 36px; position:relative;
+    transition:background .5s ease; min-height:260px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    overflow:hidden;
+  }
+  .chapter::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(201,161,74,.08), transparent 60%);
+    opacity:0; transition:opacity .5s ease;
+  }
+  .chapter:hover{background:var(--char-2);}
+  .chapter:hover::before{opacity:1;}
+  .chapter .glyph{
+    width:34px; height:34px; margin-bottom:auto; opacity:.85;
+  }
+  .chapter .glyph svg{width:100%; height:100%; stroke:var(--gold);}
+  .chapter h3{
+    font-family:var(--display); font-size:22px; font-weight:600; margin-bottom:10px;
+    color:var(--ivory);
+  }
+  .chapter p{
+    font-family:var(--body); font-size:15px; color:var(--ivory-dim); line-height:1.6;
+  }
+  .chapter .go{
+    margin-top:18px; font-family:var(--label); font-size:12px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold); display:inline-flex; align-items:center; gap:8px;
+  }
+  .chapter .go svg{width:13px; height:13px; transition:transform .35s ease;}
+  .chapter:hover .go svg{transform:translateX(5px);}
+
+  /* ============ FEATURED HOUSES (sigil strip) ============ */
+  .sigil-strip{
+    display:flex; overflow-x:auto; gap:1px; max-width:1200px; margin:0 auto;
+    background:var(--line); border:1px solid var(--line);
+    scrollbar-width:thin; scrollbar-color:var(--gold) transparent;
+  }
+  .sigil-card{
+    flex:0 0 240px; background:var(--char); padding:38px 28px;
+    text-align:center; transition:background .4s ease;
+  }
+  .sigil-card:hover{background:var(--char-2);}
+  .sigil-emblem{
+    width:64px; height:64px; margin:0 auto 22px; border-radius:50%;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+  }
+  .sigil-emblem svg{width:30px; height:30px; stroke:var(--blood-bright);}
+  .sigil-card h4{font-family:var(--display); font-size:17px; color:var(--ivory); margin-bottom:6px;}
+  .sigil-card .words{font-family:var(--body); font-style:italic; font-size:13px; color:var(--gold); margin-bottom:14px;}
+  .sigil-card p{font-family:var(--body); font-size:14px; color:var(--ivory-dim); line-height:1.6;}
+
+  /* ============ TIMELINE TEASER ============ */
+  .timeline-teaser{max-width:760px; margin:0 auto; position:relative;}
+  .timeline-teaser::before{
+    content:''; position:absolute; left:18px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--line), var(--gold), var(--line));
+  }
+  .t-item{position:relative; padding-left:60px; margin-bottom:56px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:''; position:absolute; left:11px; top:4px; width:15px; height:15px;
+    border-radius:50%; border:2px solid var(--gold); background:var(--void);
+  }
+  .t-year{font-family:var(--label); letter-spacing:.2em; font-size:13px; color:var(--gold); display:block; margin-bottom:8px;}
+  .t-item h4{font-family:var(--display); font-size:20px; color:var(--ivory); margin-bottom:8px; font-weight:600;}
+  .t-item p{font-family:var(--body); color:var(--ivory-dim); line-height:1.75; font-size:16px;}
+
+  /* ============ CTA BANNER ============ */
+  .cta-banner{
+    max-width:900px; margin:0 auto; text-align:center;
+    border:1px solid var(--line); padding:80px 40px; position:relative;
+    background:linear-gradient(180deg, rgba(122,18,18,.06), transparent);
+  }
+  .cta-banner h2{font-family:var(--display); font-size:clamp(28px,4vw,42px); margin-bottom:18px; color:var(--ivory);}
+  .cta-banner p{font-family:var(--body); font-style:italic; color:var(--ivory-dim); font-size:17px; margin-bottom:36px;}
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line); padding:70px 6vw 36px;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px;
+    max-width:1300px; margin:0 auto;
+  }
+  .f-brand{font-family:var(--display); font-size:18px; color:var(--gold-bright); margin-bottom:14px; letter-spacing:.05em;}
+  footer p{font-family:var(--body); font-style:italic; color:var(--ivory-dim); font-size:14px; line-height:1.7;}
+  .f-col h5{font-family:var(--label); letter-spacing:.2em; text-transform:uppercase; font-size:13px; color:var(--ivory); margin-bottom:18px;}
+  .f-col a{display:block; font-family:var(--body); font-size:14px; color:var(--ivory-dim); margin-bottom:12px; transition:color .3s;}
+  .f-col a:hover{color:var(--gold-bright);}
+  .f-bottom{
+    max-width:1300px; margin:50px auto 0; padding-top:26px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:var(--label); font-size:12px; letter-spacing:.08em; color:var(--ivory-dim);
+    grid-column:1/-1;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .chapters{grid-template-columns:repeat(2,1fr);}
+    footer{grid-template-columns:1fr 1fr; padding-bottom:20px;}
+  }
+  @media (max-width:760px){
+    nav.links, .nav-search{display:none;}
+    .burger{display:flex;}
+    .chapters{grid-template-columns:1fr;}
+    section{padding:90px 6vw;}
+    footer{grid-template-columns:1fr; gap:32px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div id="loader">
+  <div class="seal">
+    <svg viewBox="0 0 100 100">
+      <circle class="ring" cx="50" cy="50" r="38"/>
+      <path class="wing" d="M50 20 Q30 35 22 55 Q38 50 50 60 Q62 50 78 55 Q70 35 50 20 Z"/>
+    </svg>
+  </div>
+  <div class="loader-label">Sealing the Scroll</div>
+</div>
+
+<header>
+  <a href="#top" class="brand">
+    <span class="mark">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4 C12 12 6 18 4 26 C12 22 16 24 20 30 C24 24 28 22 36 26 C34 18 28 12 20 4Z" stroke="#c9a14a" stroke-width="1.3"/>
+        <circle cx="20" cy="20" r="17" stroke="#7a1212" stroke-width="1"/>
+      </svg>
+    </span>
+    The Dance of Dragons<span>.</span>
+  </a>
+  <nav class="links">
+    <a href="#timeline">Timeline</a>
+    <a href="#chapters">Characters</a>
+    <a href="#dragons">Dragons</a>
+    <a href="#houses">Houses</a>
+    <a href="#tree">Family Tree</a>
+  </nav>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search the archive...">
+  </div>
+  <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="embers"></canvas>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <span class="eyebrow">An Original Fan Chronicle</span>
+    <h1 class="hero-title">Fire Did Not<br>Make Us Kings</h1>
+    <p class="hero-sub">A hand-built archive of the Targaryen age — every dragon, every house, every war for the
+      throne of Westeros, told through original fan scholarship and art. No canon text reproduced, only the
+      record we kept ourselves.</p>
+    <div class="hero-cta">
+      <a href="#chapters" class="btn btn-primary">Enter the Archive</a>
+      <a href="#timeline" class="btn btn-ghost">Walk the Timeline</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Descend</span><div class="line"></div></div>
+</section>
+
+<section id="chapters">
+  <div class="section-head">
+    <span class="section-eyebrow">The Archive</span>
+    <h2 class="section-title">Eight Halls of Record</h2>
+    <p class="section-desc">Every corner of the realm, catalogued. Choose a hall to begin your study.</p>
+  </div>
+  <div class="chapters">
+
+    <a class="chapter" href="/characters.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+      <h3>Characters</h3>
+      <p>Lords, riders, septas and spies — every soul recorded in the Dance.</p>
+      <span class="go">Browse Characters <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/dragons.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 16c3-1 5-4 9-4s6 3 9 4M7 8c2 1 3 3 5 3s3-2 5-3"/></svg></span>
+      <h3>Dragons</h3>
+      <p>The last beasts of Old Valyria, named, bonded and remembered.</p>
+      <span class="go">Browse Dragons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/houses.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 21V10l8-6 8 6v11M9 21v-7h6v7"/></svg></span>
+      <h3>Houses</h3>
+      <p>Sigils, words and bloodlines — the great houses bound to the throne.</p>
+      <span class="go">Browse Houses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/kings-queens.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 18h16M5 18l1-7 3 3 3-6 3 6 3-3 1 7"/></svg></span>
+      <h3>Kings &amp; Queens</h3>
+      <p>Those who sat the throne of swords, and what their reigns cost the realm.</p>
+      <span class="go">Browse Rulers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/battles.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M6 3l12 12M18 3L6 15M4 19l3 2 2-3"/></svg></span>
+      <h3>Battles</h3>
+      <p>Every clash of sword and dragonfire, mapped and accounted.</p>
+      <span class="go">Browse Battles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/locations.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M12 21s7-7.5 7-12a7 7 0 10-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+      <h3>Locations</h3>
+      <p>Keeps, islands and ruins, from the Red Keep to Dragonstone.</p>
+      <span class="go">Browse Locations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/family-tree.html" id="tree">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M12 6v3M12 9L6 12M12 9l6 3M6 14v4M18 14v4"/></svg></span>
+      <h3>Family Tree</h3>
+      <p>An interactive map of blood, marriage and rivalry within House Targaryen.</p>
+      <span class="go">Open the Tree <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="chapter" href="/timeline.html">
+      <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>
+      <h3>Timeline</h3>
+      <p>A chronicle of the realm, year by year, war by war.</p>
+      <span class="go">Walk the Timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </div>
+</section>
+
+<section id="houses" style="background:var(--char);">
+  <div class="section-head">
+    <span class="section-eyebrow">Bound by Blood and Banner</span>
+    <h2 class="section-title">Houses of the Realm</h2>
+    <p class="section-desc">A sample of the great houses recorded in full within the archive.</p>
+  </div>
+  <div class="sigil-strip">
+    <div class="sigil-card">
+      <div class="sigil-emblem"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 14c3-1 5-5 9-5s6 4 9 5M7 6c2 1 3 4 5 4s3-3 5-4"/></svg></div>
+      <h4>House Targaryen</h4>
+      <div class="words">Fire and Blood</div>
+      <p>Dragonlords of Old Valyria, last of their line to cross the narrow sea.</p>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-emblem"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+      <h4>House Velaryon</h4>
+      <div class="words">Old, True and Brave</div>
+      <p>Lords of the Tides, masters of the largest fleet to ever sail the narrow sea.</p>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-emblem"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 4l16 16M20 4L4 20"/></svg></div>
+      <h4>House Hightower</h4>
+      <div class="words">We Light the Way</div>
+      <p>Keepers of the great beacon at Oldtown, ancient and unbroken.</p>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-emblem"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+      <h4>House Stark</h4>
+      <div class="words">Winter Is Coming</div>
+      <p>Wardens of the North, bound to the old gods and the long memory of winter.</p>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-emblem"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 3l7 4v6c0 5-3 7-7 8-4-1-7-3-7-8V7z"/></svg></div>
+      <h4>House Baratheon</h4>
+      <div class="words">Ours Is the Fury</div>
+      <p>Stormlords descended of the dragon and the storm both.</p>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-head">
+    <span class="section-eyebrow">A Chronicle Kept in Order</span>
+    <h2 class="section-title">From Conquest to Dance</h2>
+    <p class="section-desc">A short walk through the record. The full chronicle awaits within.</p>
+  </div>
+  <div class="timeline-teaser">
+    <div class="t-item">
+      <span class="t-year">Year 1 AC</span>
+      <h4>The Conquest Concludes</h4>
+      <p>Three dragons reorder the map of Westeros, and a single throne is forged from a thousand surrendered swords.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-year">Year 48 AC</span>
+      <h4>The First Council of Succession</h4>
+      <p>A great gathering of lords debates who shall inherit the throne, setting precedent that will echo for a hundred years.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-year">Year 129 AC</span>
+      <h4>The Dance Begins</h4>
+      <p>Rival claims to the throne split the realm and its dragons in two, opening the bloodiest civil war the Seven Kingdoms have known.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-year">Year 131 AC</span>
+      <h4>The Dragons Fall Silent</h4>
+      <p>The skies of Westeros empty as the last of the great beasts are lost to war, leaving only ash and a fractured crown.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--char);">
+  <div class="cta-banner">
+    <h2>Step Into the Archive</h2>
+    <p>Create a free scholar's account to track your reading, save sigils to your study, and contribute corrections to the record.</p>
+    <div class="hero-cta">
+      <a href="/register.html" class="btn btn-primary">Create an Account</a>
+      <a href="/login.html" class="btn btn-ghost">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-col" style="grid-column:1/2;">
+    <div class="f-brand">The Dance of Dragons</div>
+    <p>An independent, fan-written encyclopedia exploring the Targaryen era. Built by fans, for fans.
+      Not affiliated with, endorsed by, or representing HBO, George R. R. Martin, or any rights holder.
+      All artwork is original or openly licensed.</p>
+  </div>
+  <div class="f-col">
+    <h5>Archive</h5>
+    <a href="/characters.html">Characters</a>
+    <a href="/dragons.html">Dragons</a>
+    <a href="/houses.html">Houses</a>
+    <a href="/battles.html">Battles</a>
+  </div>
+  <div class="f-col">
+    <h5>Records</h5>
+    <a href="/timeline.html">Timeline</a>
+    <a href="/locations.html">Locations</a>
+    <a href="/family-tree.html">Family Tree</a>
+    <a href="/kings-queens.html">Kings &amp; Queens</a>
+  </div>
+  <div class="f-col">
+    <h5>Account</h5>
+    <a href="/login.html">Sign In</a>
+    <a href="/register.html">Register</a>
+    <a href="/search.html">Search</a>
+    <a href="/admin/login.html">Maester's Office</a>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 The Dance of Dragons Archive — A Fan Project</span>
+    <span>Unofficial &amp; Non-Commercial</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ---------- Loader ---------- */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => {
+    loader.classList.add('hide');
+    playHeroIntro();
+  }, 1200);
+});
+
+/* ---------- Hero intro ---------- */
+function playHeroIntro(){
+  const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.to('.eyebrow', {opacity:1, duration:.8})
+    .to('.hero-title', {opacity:1, y:0, duration:1.1}, '-=.4')
+    .from('.hero-title', {y:30, duration:1.1}, '<')
+    .to('.hero-sub', {opacity:1, y:0, duration:.9}, '-=.6')
+    .from('.hero-sub', {y:20, duration:.9}, '<')
+    .to('.hero-cta', {opacity:1, duration:.8}, '-=.5')
+    .to('.scroll-cue', {opacity:1, duration:.8}, '-=.4');
+}
+
+/* ---------- Scroll reveal for sections ---------- */
+const revealTargets = document.querySelectorAll('.chapter, .sigil-card, .t-item, .section-head, .cta-banner');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      gsap.to(entry.target, {opacity:1, y:0, duration:.9, ease:'power2.out'});
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:.15});
+
+revealTargets.forEach(el => {
+  gsap.set(el, {opacity:0, y:28});
+  io.observe(el);
+});
+
+/* ---------- Mobile burger ---------- */
+const burger = document.querySelector('.burger');
+const navLinks = document.querySelector('nav.links');
+burger.addEventListener('click', () => {
+  const open = navLinks.style.display === 'flex';
+  navLinks.style.display = open ? 'none' : 'flex';
+  navLinks.style.cssText += open ? '' : `
+    position:fixed; top:74px; left:0; right:0; flex-direction:column;
+    background:rgba(5,7,10,.97); padding:30px 6vw; gap:24px; z-index:600;
+    border-bottom:1px solid var(--line);
+  `;
+});
+
+/* ---------- Ember / smoke particle field (lightweight canvas, no heavy 3D model) ---------- */
+(function emberField(){
+  const canvas = document.getElementById('embers');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function Particle(){
+    this.reset(true);
+  }
+  Particle.prototype.reset = function(initial){
+    this.x = Math.random() * w;
+    this.y = initial ? Math.random() * h : h + 20;
+    this.r = Math.random() * 2.2 * devicePixelRatio + 0.6;
+    this.speed = (Math.random() * 0.6 + 0.25) * devicePixelRatio;
+    this.drift = (Math.random() - 0.5) * 0.6;
+    this.life = Math.random() * 1 + 0.4;
+    this.age = 0;
+    this.hue = Math.random() > 0.6 ? '201,161,74' : '168,28,28';
+    this.flicker = Math.random() * Math.PI * 2;
+  };
+
+  const COUNT = window.innerWidth < 760 ? 45 : 90;
+  for(let i=0;i<COUNT;i++) particles.push(new Particle());
+
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p => {
+      p.y -= p.speed;
+      p.x += p.drift + Math.sin(p.flicker) * 0.3;
+      p.flicker += 0.03;
+      p.age += 0.0025;
+
+      const fade = Math.max(0, 1 - p.age / p.life);
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${p.hue},${fade * 0.85})`;
+      ctx.shadowBlur = 8 * devicePixelRatio;
+      ctx.shadowColor = `rgba(${p.hue},0.6)`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+
+      if(p.y < -20 || p.age >= p.life) p.reset(false);
+    });
+    if(!reduceMotion) requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
